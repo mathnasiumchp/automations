@@ -613,13 +613,13 @@ export async function getStudentBirthdays(page: Page): Promise<string> {
   return studentList;
 }
 
+export let TIME_RANGE = 14;
 export async function getAttendanceData(page: Page) {
   await console.log("Gathering attendance information...");
 
-  let timeRange = 14;
   const today = new Date();
   const startDate = new Date(today);
-  startDate.setDate(today.getDate() - timeRange);
+  startDate.setDate(today.getDate() - TIME_RANGE);
   const startDateFormatted = format(startDate, "MM/dd/yyyy");
 
   await page.goto(
@@ -680,7 +680,7 @@ export async function getAttendanceData(page: Page) {
     );
 
   console.log(
-    `${students.length} ${students.length === 1 ? "student" : "students"} have not attended in the last ${timeRange} day${timeRange === 1 ? "" : "s"}.`,
+    `${students.length} ${students.length === 1 ? "student" : "students"} have not attended in the last ${TIME_RANGE} day${TIME_RANGE === 1 ? "" : "s"}.`,
   );
   return students;
 }

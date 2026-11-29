@@ -14,6 +14,7 @@ import {
 } from "discord.js";
 import { dollarFormatter, formatMessage } from "../utils.js";
 import { getSpreadsheetData, getStudentList } from "./googleSheets.js";
+import { TIME_RANGE } from "./radius.js";
 
 const discordChannels = new Map([
   ["admin-team", "1476779118006763703"],
@@ -410,7 +411,7 @@ export async function sendAssessmentReport() {
 }
 
 export async function sendAttendanceReport(students: string[]) {
-  const leadTeamChannel = await fetchChannel("test-channel");
+  const leadTeamChannel = await fetchChannel("lead-team");
 
   // Check if the channels exists AND are text-based channels
   if (!leadTeamChannel) {
@@ -437,7 +438,7 @@ export async function sendAttendanceReport(students: string[]) {
 
   for (let i = 0; i < formattedInfo.length; i++) {
     const header = `# 📋 Attendance Report - ${formatInTimeZone(today, timezone, "eee, MMM d")} | ${students.length} ${students.length === 1 ? "student" : "students"}\n-# Below is an auto-generated attendance report for today (${formatInTimeZone(today, timezone, "MM/dd/yyyy")}). [Click here](https://radius.mathnasium.com/StudentAttendanceMonthlyReport) to navigate to the Student Attendance Report in Radius.\n\n`;
-    const footer = `\n\nPlease note that this list may include newly enrolled students who haven't have the chance to attend yet, as well as students who have recently disenrolled. In either case, please disregard those students.`;
+    const footer = `\n\nThis list includes all currently active students who have not attended in the last ${TIME_RANGE} ${TIME_RANGE === 1 ? "day" : "days"}. However, this may include newly enrolled students who haven't have the chance to attend yet, as well as students who are set to disenroll soon. In either case, please disregard those students.`;
     message = (
       i === 0
         ? header + formattedInfo[i]
