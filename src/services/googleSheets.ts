@@ -127,7 +127,7 @@ export async function clearSpreadsheetData(
 export async function getStudentList(status: string): Promise<string> {
   const data = await getSpreadsheetData(
     "Instruction Dashboard",
-    "Admin View!O2:AB77",
+    "Admin View!Q2:AC77",
   );
   const headers = data[0];
 
