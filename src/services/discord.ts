@@ -1,4 +1,9 @@
-import { formatInTimeZone, fromZonedTime, toZonedTime } from "date-fns-tz";
+import {
+  format,
+  formatInTimeZone,
+  fromZonedTime,
+  toZonedTime,
+} from "date-fns-tz";
 import {
   ActionRowBuilder,
   ButtonBuilder,
@@ -229,11 +234,7 @@ export async function sendReconciliationReport(
 
               const statusPrefix =
                 accountStatus === "Inactive" ? " (Inactive)" : "";
-              const formattedBillingDate = formatInTimeZone(
-                billingDate,
-                timezone,
-                "M/d/yy",
-              );
+              const formattedBillingDate = format(billingDate, "M/d/yy");
 
               const balance = amtExpected - amtPaid;
               const lateFee = 35;

@@ -531,12 +531,14 @@ export async function getPayments(page: Page) {
 
   const totalExpected = payments.reduce((total, row) => {
     const amtExpected = row[5] as number; //
-    return total + amtExpected;
+    const amtPaid = row[6] as number; //
+    const amtDue = amtExpected - amtPaid;
+    return total + amtDue;
   }, 0);
 
-  console.log(
-    `${payments.length - 1} ${payments.length - 1 === 1 ? "payment" : "payments"} found.`,
-  );
+  // console.log(
+  //   `${payments.length} ${payments.length === 1 ? "payment" : "payments"} found.`,
+  // );
   return { payments, totalExpected };
 }
 
