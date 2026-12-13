@@ -412,14 +412,14 @@ export async function sendAssessmentReport() {
 }
 
 export async function sendAttendanceReport(students: string[]) {
-  const leadTeamChannel = await fetchChannel("lead-team");
+  const channel = await fetchChannel("automated-reminders");
 
   // Check if the channels exists AND are text-based channels
-  if (!leadTeamChannel) {
+  if (!channel) {
     console.error("Lead team channel not found.");
     return;
   }
-  if (!leadTeamChannel.isTextBased() || !("send" in leadTeamChannel)) {
+  if (!channel.isTextBased() || !("send" in channel)) {
     console.error("Lead team channel cannot send messages.");
     return;
   }
@@ -429,7 +429,7 @@ export async function sendAttendanceReport(students: string[]) {
   if (students.length === 0) {
     message =
       "There are no students with attendance issues, so no report is generated for today!";
-    await leadTeamChannel.send(message);
+    await channel.send(message);
   }
 
   const today = new Date();
@@ -447,11 +447,11 @@ export async function sendAttendanceReport(students: string[]) {
           ? formattedInfo[i] + footer
           : formattedInfo[i]
     ) as string;
-    await leadTeamChannel.send(message);
+    await channel.send(message);
   }
 
   console.log(students);
-  await promptForParentMessages(leadTeamChannel, students);
+  // await promptForParentMessages(channel, students);
 }
 
 export async function promptForParentMessages(
